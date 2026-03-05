@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./styles/normalize.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <section class="todo-app">
+        <div class="container">
+          <h1 class="project__title text-center">Smart To-Do App</h1>
+          <!-- New Tasks Block -->
+          <div class="create-task">
+            <form
+              id="create-task__form"
+              class="create-task__form flex-wrap flex gap-10 panel"
+              action=""
+            >
+              <input
+                class="flex-equal-grow"
+                type="text"
+                name="title"
+                value=""
+                placeholder="Add a new task..."
+              />
+              <div class="flex gap-10 create-task__buttons">
+                <div class="dropdown flex flex-equal-grow">
+                  <button
+                    class="btn dropdown__toggle btn-default flex flex-equal-grow flex-space-between"
+                    type="button"
+                    aria-expanded="false"
+                    aria-haspopup="listbox"
+                  >
+                    <span class="btn__text">Select</span>
+                    <span class="btn__arrow">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-chevron-down-icon lucide-chevron-down"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </span>
+                  </button>
+                  <ul class="dropdown__menu" role="listbox">
+                    <li
+                      role="option"
+                      aria-selected="false"
+                      data-id="1"
+                      data-value="Work"
+                      class="dropdown__item"
+                    >
+                      Work
+                    </li>
+                    <li
+                      role="option"
+                      aria-selected="false"
+                      data-id="2"
+                      data-value="Study"
+                      class="dropdown__item"
+                    >
+                      Study
+                    </li>
+                    <li
+                      role="option"
+                      aria-selected="false"
+                      data-id="3"
+                      data-value="Life"
+                      class="dropdown__item"
+                    >
+                      Life
+                    </li>
+                  </ul>
+                  <input type="text" hidden value="" name="tag" />
+                </div>
+                <button
+                  class="btn btn-primary flex-equal-grow"
+                  type="submit"
+                  disabled
+                >
+                  <span class="btn__text">Add</span>
+                </button>
+              </div>
+            </form>
+          </div>
+          <!-------------------------------------------------------->
+          <div class="line-separator"></div>
+          <!-------------------------------------------------------->
+          <!-- Filters Block -->
+          <div class="filters flex-wrap gap-10 flex flex-space-between">
+            <div
+              role="group"
+              aria-label="Filters action"
+              class="buttons flex flex-wrap gap-10"
+            >
+              <button
+                data-action="all"
+                aria-pressed="true"
+                class="btn btn-default flex-equal-grow"
+                type="button"
+              >
+                <span class="btn__text">All</span>
+              </button>
+              <button
+                data-action="active"
+                aria-pressed="false"
+                class="btn btn-default flex-equal-grow"
+                type="button"
+              >
+                <span class="btn__text">Active</span>
+              </button>
+              <button
+                data-action="completed"
+                aria-pressed="false"
+                class="btn btn-default flex-equal-grow"
+                type="button"
+              >
+                <span class="btn__text">Completed</span>
+              </button>
+              <button
+                data-action="work"
+                aria-pressed="false"
+                class="btn btn-default flex-equal-grow"
+                type="button"
+              >
+                <span class="btn__text">Work</span>
+              </button>
+              <button
+                data-action="study"
+                aria-pressed="false"
+                class="btn btn-default flex-equal-grow"
+                type="button"
+              >
+                <span class="btn__text">Study</span>
+              </button>
+              <button
+                data-action="life"
+                aria-pressed="false"
+                class="btn btn-default flex-equal-grow"
+                type="button"
+              >
+                <span class="btn__text">Life</span>
+              </button>
+            </div>
+            <form class="filters__form flex flex-space-between" action="">
+              <input
+                type="search"
+                name="search"
+                placeholder="Search"
+                value=""
+              />
+              <button type="submit" class="btn btn-default">
+                <span class="btn__arrow">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-search-icon lucide-search"
+                  >
+                    <path d="m21 21-4.34-4.34" />
+                    <circle cx="11" cy="11" r="8" />
+                  </svg>
+                </span>
+              </button>
+            </form>
+          </div>
+          <!-------------------------------------------------------->
+          <div class="spacer-30"></div>
+          <!-------------------------------------------------------->
+          <!-- All Task Block -->
+          <ul class="tasks-list panel"></ul>
+          <!-------------------------------------------------------->
+          <div class="spacer-30"></div>
+          <!-------------------------------------------------------->
+          <!-- Statistics Block -->
+          <div class="statistics flex gap-10 flex-wrap">
+            <div class="statistics__total panel flex-equal-grow">
+              <h4 class="statistics__item-title">Total Tasks</h4>
+              <div class="statistics__item-inner">0</div>
+            </div>
+            <div class="statistics__completed panel flex-equal-grow">
+              <h4 class="statistics__item-title">Completed</h4>
+              <div class="statistics__item-inner">0</div>
+            </div>
+            <div class="statistics__active panel flex-equal-grow">
+              <h4 class="statistics__item-title">Active</h4>
+              <div class="statistics__item-inner">0</div>
+            </div>
+            <div class="statistics__completed-percentage panel flex-equal-grow">
+              <h4 class="statistics__item-title">Completed %</h4>
+              <div class="statistics__item-inner">0</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./scripts/main.js"></script>
+  </body>
+</html>

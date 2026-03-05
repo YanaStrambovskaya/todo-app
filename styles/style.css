@@ -1,0 +1,306 @@
+/*
+Theme Name:     TwentyTwentyFive Child
+Description:    Child theme for TwentyTwentyFive
+Author:         Yana Strambovskaya
+Template:       twentytwentyfive 
+Version:        1.0.0
+Text Domain:    twentytwentyfive-child
+*/
+* {
+  box-sizing: border-box;
+}
+.position-relative {
+  position: relative;
+}
+body {
+  background-color: #f5f5f5;
+  font-size: 16px;
+}
+.container {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.bold {
+  font-weight: bold;
+}
+.hidden {
+  display: none;
+}
+.sr-only {
+  position: absolute !important;
+  height: 1px !important;
+  width: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: none !important;
+}
+.line-separator {
+  width: 100%;
+  height: 1px;
+  background-color: #ddd;
+  margin: 30px 0;
+}
+.gap-5 {
+  gap: 5px;
+}
+.gap-10 {
+  gap: 10px;
+}
+.gap-15 {
+  gap: 15px;
+}
+.gap-20 {
+  gap: 20px;
+}
+.grid {
+  display: grid;
+}
+.flex {
+  display: flex;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-equal-grow {
+  flex: 1 1 0;
+}
+.flex-column-direction {
+  flex-direction: column;
+}
+.flex-space-between {
+  justify-content: space-between;
+}
+.flex-center-horizontally {
+  justify-content: center;
+}
+.flex-cross-axis-center {
+  align-items: center;
+}
+.text-nowrap {
+  white-space: nowrap;
+}
+.todo-app .panel {
+  background-color: #fff;
+  border-radius: 5px;
+  padding: 25px 20px;
+  box-shadow: 1px 1px 3px #00000010;
+}
+.bg-blue {
+  background-color: #1068a7;
+  color: #fff;
+}
+.bg-white {
+  background-color: #fff;
+}
+.btn {
+  padding-inline: 17px;
+  height: 46px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: none;
+  box-shadow: 1px 1px 3px #00000010;
+}
+.btn-default {
+  background-color: #fff;
+  color: #333;
+}
+.btn-primary {
+  background-color: #1068a7;
+  color: #fff;
+}
+.btn[aria-pressed="true"] {
+  background-color: #1068a7;
+  color: #fff;
+  cursor: default;
+  pointer-events: none;
+}
+.icon-btn {
+  background-color: transparent;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+}
+.text-center {
+  text-align: center;
+}
+.text-left {
+  text-align: left;
+}
+.text-right {
+  text-align: right;
+}
+.empty-tasks-list-text {
+  text-align: center;
+  padding: 20px 20px;
+}
+.create-task__form button {
+  /* width: 110px; */
+}
+.create-task__form button[type="submit"][disabled] {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+.create-task__form button[type="submit"] {
+  flex-grow: 0;
+}
+.dropdown {
+  position: relative;
+}
+.dropdown__menu {
+  position: absolute;
+  max-height: 0px;
+  transition: all 0.3s ease-in;
+  overflow: hidden;
+  background-color: #ffffff;
+  border-radius: 5px;
+  margin-top: 3px;
+  padding-left: 0;
+  box-shadow: 0px 5px 14px #00000021;
+  width: auto;
+  min-width: 100%;
+}
+.dropdown__menu li {
+  list-style: none;
+  padding: 10px 10px;
+
+  cursor: pointer;
+  background-color: #ffffff;
+}
+.dropdown__menu li:not(:last-child) {
+  border-bottom: 1px solid #e9e9e9;
+}
+.dropdown__menu li:hover {
+  background-color: #f5f5f5;
+}
+.dropdown__toggle {
+  height: 100%;
+  align-items: center;
+  border: 1px solid #ddd;
+  box-shadow: none;
+}
+.dropdown.open .dropdown__menu {
+  max-height: 600px;
+  transition: all 0.3s ease-in;
+}
+.spacer-30 {
+  height: 30px;
+}
+.project__title {
+  margin-bottom: 20px;
+  font-weight: 500;
+  margin-top: 70px;
+}
+/* ------------------ */
+.create-task__form {
+}
+.create-task__form input {
+  border: 1px solid #ddd;
+  padding: 10px 20px;
+  border-radius: 3px;
+  height: 46px;
+  flex: 1 1 350px;
+}
+.create-task__buttons {
+  flex: 1 1 230px;
+}
+/* ------------------ */
+/* .filters {
+  flex-wrap: wrap;
+} */
+
+.filters__form {
+  background-color: #fff;
+  border-radius: 5px;
+  box-shadow: 1px 1px 3px #00000010;
+}
+.filters__form input {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 3px 0px 0px 3px;
+}
+.filters div[role="group"] {
+  flex: 1 1 513px;
+}
+.filters form {
+  flex: 1 1 277px;
+}
+/* ------------------ */
+.tasks-list {
+  padding-top: 0;
+  padding-bottom: 0;
+  min-height: 60px;
+}
+.tasks__item {
+  display: grid;
+  align-items: center;
+  gap: 5px;
+
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
+
+  grid-template-columns: auto 1fr auto;
+  /* grid-template-columns: 1fr; */
+  grid-template-rows: auto;
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
+}
+.tasks__item > div {
+  /* height: 50px; */
+  display: flex;
+
+  justify-content: space-between;
+}
+.tasks__item > div:nth-child(2) {
+  flex-direction: column;
+}
+.tasks__item--text {
+  font-weight: bold;
+  min-width: 0;
+  margin-bottom: 10px;
+}
+.tasks__item--check {
+  margin-right: 10px;
+}
+
+@media (min-width: 768px) {
+  .tasks__item > div:nth-child(2) {
+    flex-direction: row;
+    align-items: center;
+  }
+  .tasks__item--text {
+    margin-bottom: 0px;
+  }
+  /* .tasks__item {
+    gap: 20px;
+    grid-template-columns: auto 1fr auto;
+  } */
+}
+.tasks__item[data-completed="true"] {
+  color: red;
+}
+.tasks__item:last-child {
+  border-bottom: 0;
+}
+.tasks__item--tag span {
+  background-color: #f5f5f5;
+  border-radius: 5px;
+  padding: 5px 10px;
+}
+.tasks__item--date {
+  white-space: nowrap;
+}
+/* ------------------ */
+
+.statistics__item-title {
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 7px;
+}
+.statistics__item-inner {
+  text-align: center;
+  margin-top: 10px;
+}
